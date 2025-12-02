@@ -1,0 +1,13 @@
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+  <h3>Losowanie liczby z zakresu 1 do {{ max }}</h3>
+
+  <button (click)="generate()">Generuj liczbę</button>
+
+  <div *ngIf="currentValue !== null">
+    <p>Wylosowana liczba: <strong>{{ currentValue }}</strong></p>
+
+    <p [style.color]="color">
+      {{ comment }}
+    </p>
+  </div>
+</div>
