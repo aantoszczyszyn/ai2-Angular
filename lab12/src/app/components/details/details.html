@@ -1,0 +1,14 @@
+<h2>Szczegóły osoby</h2>
+
+<div *ngIf="person">
+  <p><strong>Imię:</strong> {{ person.firstName }}</p>
+  <p><strong>Nazwisko:</strong> {{ person.familyName }}</p>
+  <p><strong>Wiek:</strong> {{ person.age }}</p>
+
+  <h3>Adres</h3>
+  <p>Miasto: {{ person.address.city }}</p>
+  <p>Ulica: {{ person.address.street }}</p>
+  <p>Kod pocztowy: {{ person.address.postCode }}</p>
+</div>
+
+<a routerLink="/">⬅ Wróć do listy</a>

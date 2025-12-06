@@ -1,0 +1,15 @@
+<h2>Lista osób</h2>
+
+<a routerLink="/add"> Dodaj nową osobę</a>
+
+<ul>
+  @for (person of persons; track $index; let i = $index) {
+    <li>
+      {{ person.firstName }} {{ person.familyName }} ({{ person.age }} lat)
+      —
+      <a [routerLink]="['/details', i]">Szczegóły</a>
+      —
+      <button (click)="delete(i)">Usuń</button>
+    </li>
+  }
+</ul>
