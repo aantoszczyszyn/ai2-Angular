@@ -1,0 +1,29 @@
+<h1>{{ title }}</h1>
+<div *ngIf="errorMessage" style="color:red">
+  {{ errorMessage }}
+</div>
+
+<h2>Dodaj osobę</h2>
+<input [(ngModel)]="newPerson.firstName" placeholder="Imię">
+<input [(ngModel)]="newPerson.lastName" placeholder="Nazwisko">
+<input type="number" [(ngModel)]="newPerson.age" placeholder="Wiek">
+<button (click)="saveNewPerson()">Dodaj (POST)</button>
+<hr>
+<h2>Lista osób</h2>
+<ul>
+  <li *ngFor="let p of persons">
+    <div *ngIf="!editingPerson || editingPerson.id !== p.id">
+      {{ p.firstName }} {{ p.lastName }} ({{ p.age }})
+      <button (click)="startEdit(p)">Edytuj</button>
+      <button (click)="patchAge(p.id!, (p.age ?? 0) + 1)">+1 rok (PATCH)</button>
+      <button (click)="deletePerson(p.id!)">Usuń (DELETE)</button>
+    </div>
+    <div *ngIf="editingPerson && editingPerson.id === p.id">
+      <input [(ngModel)]="editingPerson.firstName">
+      <input [(ngModel)]="editingPerson.lastName">
+      <input type="number" [(ngModel)]="editingPerson.age">
+      <button (click)="saveEdit()">Zapisz (PUT)</button>
+      <button (click)="cancelEdit()">Anuluj</button>
+    </div>
+  </li>
+</ul>
