@@ -1,0 +1,14 @@
+<mat-card class="details-card" *ngIf="person">
+  <h2>Szczegóły osoby</h2>
+
+  <p><b>Imię:</b> {{ person.firstName }}</p>
+  <p><b>Nazwisko:</b> {{ person.familyName }}</p>
+  <p><b>Wiek:</b> {{ person.age }}</p>
+
+  <h3>Adres</h3>
+  <p>{{ person.address.city }}, {{ person.address.street }}</p>
+
+  <button mat-button routerLink="/">
+    Powrót
+  </button>
+</mat-card>

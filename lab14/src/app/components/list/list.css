@@ -1,0 +1,9 @@
+.list{
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+.person-card {
+    padding:12px;
+    border-left:5px solid #1976d2;
+}

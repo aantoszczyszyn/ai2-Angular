@@ -1,0 +1,29 @@
+<mat-card class="form-card">
+  <h2>Dodaj osobę</h2>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Imię</mat-label>
+    <input matInput [(ngModel)]="person.firstName" name="firstName">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nazwisko</mat-label>
+    <input matInput [(ngModel)]="person.familyName" name="familyName">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Wiek</mat-label>
+    <input matInput type="number" [(ngModel)]="person.age" name="age">
+  </mat-form-field>
+
+  <h3>Adres</h3>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Miasto</mat-label>
+    <input matInput [(ngModel)]="person.address.city" name="city">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="save()">
+    Zapisz
+  </button>
+</mat-card>
